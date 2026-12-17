@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f17">
+  <meta name="description" content="Set an intention. Start a focus session. Kalbi uses AI to spot distractions in Chrome and on Windows, then gives you a moment to override before it acts.">
+  <meta property="og:title" content="Kalbi — Hold your focus when it starts to drift">
+  <meta property="og:description" content="An AI focus guard for Chrome and Windows. Set a goal, work normally, and get a mindful nudge when you drift.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lemidb.github.io/kalbi-onboarding/og-image-placeholder.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->
+  <title>Kalbi — Hold your focus when it starts to drift</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --panel: #101722;
+      --panel-raised: #131c29;
+      --line: #1e293b;
+      --line-bright: #334155;
+      --text: #f4f6fa;
+      --muted: #9aa8ba;
+      --dim: #65758a;
+      --accent: #ff5a1f;
+      --accent-soft: #f97316;
+      --green: #4ade80;
+      --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --content: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 12%, rgba(249, 115, 22, .12), transparent 29rem),
+        radial-gradient(ellipse at 8% 38%, rgba(37, 99, 235, .08), transparent 30rem),
+        linear-gradient(rgba(30, 41, 59, .13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, .13) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, auto, 48px 48px, 48px 48px, auto;
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(51, 65, 85, .55);
+      background: rgba(11, 15, 23, .82);
+      backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; gap: 34px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 760; letter-spacing: -.045em; }
+    .brand-mark { display: grid; width: 30px; height: 30px; place-items: center; }
+    .brand-mark svg { display: block; width: 30px; height: 30px; }
+    .beta, .eyebrow, .mini-label, .status, .step-index, .version { font-family: var(--mono); }
+    .beta { margin-left: 1px; padding: 3px 7px; border: 1px solid rgba(255, 90, 31, .38); border-radius: 5px; color: #ff946b; background: rgba(255, 90, 31, .09); font-size: 10px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 27px; margin-left: auto; color: var(--muted); font-size: 13px; }
+    .nav-links a, .text-link { transition: color .18s ease; }
+    .nav-links a:hover, .text-link:hover { color: var(--text); }
+    .button {
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 17px; border: 1px solid transparent; border-radius: 8px;
+      font-size: 13px; font-weight: 680; line-height: 1; transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { color: #fff; background: linear-gradient(135deg, #ff6a2e, #f04418); box-shadow: 0 8px 26px rgba(255, 90, 31, .18); }
+    .button-primary:hover { background: linear-gradient(135deg, #ff7a43, #f45122); box-shadow: 0 10px 30px rgba(255, 90, 31, .27); }
+    .button-secondary { border-color: var(--line-bright); color: var(--text); background: rgba(16, 23, 34, .76); }
+    .button-secondary:hover { border-color: #64748b; background: #151f2d; }
+    .button svg { width: 15px; height: 15px; flex: none; }
+    .nav-cta { min-height: 39px; padding-inline: 13px; font-size: 12px; }
+
+    .hero { padding: 74px 0 60px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(380px, .96fr); align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #ff986d; font-size: 11px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+    .eyebrow::before { width: 20px; height: 1px; background: var(--accent); content: ""; }
+    h1 { max-width: 660px; margin: 19px 0 18px; font-size: clamp(42px, 5.7vw, 70px); font-weight: 760; line-height: 1.02; letter-spacing: -.065em; }
+    .headline-accent { color: #ff7442; }
+    .hero-copy { max-width: 560px; margin: 0; color: #acb8c8; font-size: 17px; line-height: 1.7; }
+    .hero-copy strong { color: var(--text); font-weight: 620; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 19px; color: var(--dim); font-family: var(--mono); font-size: 10px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .green-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px rgba(74, 222, 128, .55); }
+    .product-window {
+      position: relative; overflow: hidden; border: 1px solid #344154; border-radius: 13px;
+      background: linear-gradient(145deg, rgba(19, 28, 41, .98), rgba(12, 17, 26, .98));
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .42), 0 0 65px rgba(255, 90, 31, .08);
+      transform: perspective(1100px) rotateY(-4deg) rotateX(1deg);
+    }
+    .window-top { height: 43px; display: flex; align-items: center; gap: 7px; padding: 0 15px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.015); }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #475569; }
+    .window-title { margin-left: 7px; color: #8391a4; font-family: var(--mono); font-size: 10px; }
+    .window-body { padding: 21px; }
+    .window-brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 19px; }
+    .window-brand-name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 720; }
+    .status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid rgba(74, 222, 128, .2); border-radius: 5px; color: #86efac; background: rgba(74, 222, 128, .07); font-size: 9px; }
+    .goal-card { padding: 14px; border: 1px solid #29374a; border-radius: 8px; background: rgba(255,255,255,.018); }
+    .mini-label { color: #8493a7; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .goal-text { margin-top: 5px; font-size: 14px; font-weight: 580; }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
+    .timer { color: #fff; font-family: var(--mono); font-size: 26px; letter-spacing: -.07em; }
+    .session-state { color: #8b9ab0; font-family: var(--mono); font-size: 9px; }
+    .progress-track { height: 3px; overflow: hidden; margin-top: 11px; border-radius: 99px; background: #263345; }
+    .progress-fill { width: 68%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #f97316, #ff9a52); }
+    .interrupt-card { display: flex; align-items: flex-start; gap: 11px; margin-top: 15px; padding: 13px; border: 1px solid rgba(255, 90, 31, .3); border-radius: 8px; background: rgba(255, 90, 31, .07); }
+    .interrupt-icon { display: grid; width: 25px; height: 25px; flex: none; place-items: center; border-radius: 6px; color: #ff9a68; background: rgba(255,90,31,.15); }
+    .interrupt-icon svg { width: 14px; height: 14px; }
+    .interrupt-heading { font-size: 11px; font-weight: 700; }
+    .interrupt-copy { margin-top: 3px; color: #9eacbc; font-size: 10px; line-height: 1.5; }
+    .interrupt-timer { margin-left: auto; color: #ff9a68; font-family: var(--mono); font-size: 9px; white-space: nowrap; }
+    .window-foot { display: flex; justify-content: space-between; margin-top: 14px; color: #68788d; font-family: var(--mono); font-size: 9px; }
+
+    .trust-strip { border-block: 1px solid rgba(51, 65, 85, .55); background: rgba(12, 17, 26, .56); }
+    .trust-inner { min-height: 63px; display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 12px; text-align: center; }
+    .trust-inner svg { width: 16px; height: 16px; color: #ff8655; }
+    section.content-section { padding: 88px 0; }
+    .section-heading { max-width: 650px; margin-bottom: 34px; }
+    .section-heading h2 { margin: 12px 0 10px; font-size: clamp(28px, 4vw, 42px); font-weight: 710; line-height: 1.12; letter-spacing: -.05em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .step-card, .compare-card, .setup-card { border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, rgba(19, 28, 41, .76), rgba(14, 20, 30, .76)); }
+    .step-card { min-height: 208px; padding: 21px; transition: transform .2s ease, border-color .2s ease; }
+    .step-card:hover { transform: translateY(-3px); border-color: #46566b; }
+    .step-top { display: flex; align-items: center; justify-content: space-between; }
+    .step-index { color: #ff8757; font-size: 11px; letter-spacing: .06em; }
+    .step-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #354257; border-radius: 8px; color: #cbd5e1; background: #151f2d; }
+    .step-icon svg { width: 16px; height: 16px; }
+    .step-card h3 { margin: 24px 0 7px; font-size: 15px; letter-spacing: -.02em; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .flow-arrow { display: none; }
+
+    .product-section { border-block: 1px solid rgba(51, 65, 85, .43); background: rgba(8, 12, 19, .42); }
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .compare-card { padding: 24px; }
+    .compare-card.featured { border-color: rgba(255, 90, 31, .4); box-shadow: inset 0 1px rgba(255, 90, 31, .13); }
+    .compare-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .compare-icon { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #344155; border-radius: 9px; color: #e2e8f0; background: #172131; }
+    .featured .compare-icon { border-color: rgba(255, 90, 31, .3); color: #ff8d5d; background: rgba(255,90,31,.08); }
+    .compare-icon svg { width: 20px; height: 20px; }
+    .compare-title-group { display: flex; align-items: center; gap: 12px; }
+    .compare-title-group h3 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .compare-title-group p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+    .tier-tag { padding: 4px 7px; border: 1px solid var(--line-bright); border-radius: 5px; color: #aebacc; font-family: var(--mono); font-size: 9px; white-space: nowrap; }
+    .feature-list { display: grid; gap: 12px; margin: 19px 0 22px; padding: 0; list-style: none; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 9px; color: #c2ccda; font-size: 12px; line-height: 1.55; }
+    .check { margin-top: 2px; color: #70d995; font-weight: 800; }
+    .compare-card .button { width: 100%; }
+    .smartscreen { margin: 11px 0 0; color: #7f8ea2; font-size: 10px; line-height: 1.6; text-align: center; }
+
+    .setup-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: 42px; align-items: start; }
+    .setup-grid .section-heading { position: sticky; top: 104px; margin: 0; }
+    .setup-card { padding: 8px 20px; }
+    .setup-step { display: grid; grid-template-columns: 28px 1fr; gap: 13px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .setup-step:last-child { border-bottom: 0; }
+    .setup-num { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #3a465a; border-radius: 7px; color: #ff9469; font-family: var(--mono); font-size: 10px; }
+    .setup-step h3 { margin: 0 0 4px; font-size: 13px; }
+    .setup-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .privacy-note { display: flex; gap: 10px; margin-top: 14px; padding: 13px; border: 1px solid #263346; border-radius: 8px; color: #94a3b8; background: rgba(16, 23, 34, .6); font-size: 10px; line-height: 1.65; }
+    .privacy-note svg { width: 15px; height: 15px; flex: none; margin-top: 1px; color: #ff996f; }
+
+    .video-section { padding-top: 12px !important; }
+    .video-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #344154; border-radius: 12px; background: #090d14; box-shadow: 0 24px 72px rgba(0,0,0,.3); }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { display: flex; justify-content: space-between; gap: 15px; margin-top: 10px; color: var(--dim); font-family: var(--mono); font-size: 9px; }
+
+    .bottom-cta { padding: 0 0 86px; }
+    .cta-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 30px; border: 1px solid rgba(255, 90, 31, .3); border-radius: 12px; background: radial-gradient(ellipse at 90% 20%, rgba(255,90,31,.13), transparent 50%), #101722; }
+    .cta-panel h2 { margin: 0 0 5px; font-size: 21px; letter-spacing: -.04em; }
+    .cta-panel p { margin: 0; color: var(--muted); font-size: 12px; }
+    .cta-panel .button { flex: none; }
+    footer { border-top: 1px solid var(--line); background: rgba(7, 10, 16, .7); }
+    .footer-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--dim); font-size: 10px; }
+    .footer-left, .footer-right { display: flex; align-items: center; gap: 17px; }
+    .footer-brand { color: #bec8d5; font-size: 12px; font-weight: 700; }
+    .version { padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 9px; }
+    .text-link { color: #aab6c6; }
+
+    @media (max-width: 900px) {
+      .nav { gap: 19px; }
+      .nav-links { gap: 17px; }
+      .hero { padding-top: 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-copy { max-width: 660px; }
+      .product-window { max-width: 620px; transform: none; }
+      .setup-grid { grid-template-columns: 1fr; gap: 24px; }
+      .setup-grid .section-heading { position: static; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 34px, var(--content)); }
+      .nav { min-height: 62px; flex-wrap: wrap; gap: 10px; padding-block: 10px; }
+      .brand { font-size: 16px; }
+      .brand-mark, .brand-mark svg { width: 27px; height: 27px; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; gap: 8px; margin: 0; padding-top: 7px; border-top: 1px solid rgba(51,65,85,.4); font-size: 11px; }
+      .nav-cta { min-height: 35px; margin-left: auto; padding-inline: 10px; font-size: 10px; }
+      .hero { padding: 45px 0 43px; }
+      h1 { max-width: 520px; margin-top: 15px; font-size: clamp(39px, 12vw, 58px); }
+      .hero-copy { font-size: 14px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .hero-meta { gap: 10px 15px; font-size: 9px; }
+      .window-body { padding: 15px; }
+      .interrupt-timer { display: none; }
+      .trust-inner { min-height: 68px; font-size: 10px; text-align: left; }
+      section.content-section { padding: 62px 0; }
+      .section-heading { margin-bottom: 24px; }
+      .steps, .compare-grid { grid-template-columns: 1fr; }
+      .step-card { min-height: auto; padding: 18px; }
+      .step-card h3 { margin-top: 17px; }
+      .compare-card { padding: 18px; }
+      .compare-head { align-items: center; }
+      .compare-title-group h3 { font-size: 14px; }
+      .tier-tag { font-size: 8px; }
+      .setup-card { padding-inline: 15px; }
+      .video-caption { display: block; line-height: 1.8; }
+      .cta-panel { align-items: stretch; flex-direction: column; padding: 21px; }
+      .cta-panel h2 { font-size: 19px; }
+      .bottom-cta { padding-bottom: 58px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 11px; padding-block: 18px; }
+      .footer-left, .footer-right { flex-wrap: wrap; gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Kalbi home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 29 9.8v12.4L16 29.5 3 22.2V9.8L16 2.5Z" stroke="#FF5A1F" stroke-width="1.5"/><path d="M11 10v12m0-6 9-6m-9 6 9 6" stroke="#F8FAFC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="10" r="2" fill="#FF5A1F"/></svg>
+        </span>
+        <span>kalbi</span><span class="beta">Beta</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#download">Download</a>
+        <a href="#setup">Setup</a>
+      </div>
+      <a class="button button-primary nav-cta" data-url="chrome" href="#download">
+        Add to Chrome <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <div class="eyebrow">A focus guard for your desktop</div>
+          <h1>Stop relying on willpower.<br><span class="headline-accent">Close the drift.</span></h1>
+          <p class="hero-copy">Set a session goal. Kalbi checks your active Chrome tabs and Windows apps against it, then gives you a moment to override before it closes or minimizes a distraction.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-url="chrome" href="#download">
+              Add to Chrome <span>(Free)</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-secondary" data-url="windows" href="#download">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 4.1 8.2 3v6H2V4.1Zm7.2-1.3L18 1.5V9H9.2V2.8ZM2 10.2h6.2v6L2 15.1v-4.9Zm7.2 0H18v7.5l-8.8-1.3v-6.2Z"/></svg>
+              Download for Windows <span>(.exe)</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="green-dot"></i> Windows + Chrome</span>
+            <span>AI-powered checks</span>
+            <span>Override when it's work</span>
+          </div>
+        </div>
+
+        <div class="product-window" aria-label="Illustration of a Kalbi focus session">
+          <div class="window-top"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span class="window-title">KALBI / FOCUS SESSION</span></div>
+          <div class="window-body">
+            <div class="window-brand">
+              <div class="window-brand-name"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 29 9.8v12.4L16 29.5 3 22.2V9.8L16 2.5Z" stroke="#FF5A1F" stroke-width="1.5"/><path d="M11 10v12m0-6 9-6m-9 6 9 6" stroke="#F8FAFC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Kalbi</div>
+              <span class="status"><i class="green-dot"></i> FOCUS ACTIVE</span>
+            </div>
+            <div class="goal-card">
+              <div class="mini-label">Current intention</div>
+              <div class="goal-text">Finish the first draft of my report</div>
+              <div class="timer-row"><span class="mini-label">SESSION TIMER</span><span class="timer">18:42</span></div>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+            <div class="interrupt-card">
+              <span class="interrupt-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5 17.5 16h-15L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 7v4m0 2v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div><div class="interrupt-heading">This tab looks off-goal</div><div class="interrupt-copy">A short pause before Kalbi closes it. Override if you need it for work.</div></div>
+              <span class="interrupt-timer">CLOSE IN 5s</span>
+            </div>
+            <div class="window-foot"><span>AI CHECK · CHROME TAB</span><span>OVERRIDE AVAILABLE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip"><div class="trust-inner wrap"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.3 16 4.5v4.7c0 3.6-2.4 6.7-6 8.5-3.6-1.8-6-4.9-6-8.5V4.5l6-2.2Z" stroke="currentColor" stroke-width="1.4"/><path d="m7.2 9.8 1.8 1.8 3.9-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Designed to protect attention, with you in control when Kalbi gets it wrong.</span></div></div>
+
+    <section class="content-section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Simple by design</div>
+          <h2>One intention. Fewer detours.</h2>
+          <p>Kalbi keeps the loop small: name the work, let it check for drift, and decide whether to return to your goal or override the nudge.</p>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <div class="step-top"><span class="step-index">01 / INTENTION</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.5h12v11H4zM7 8h6M7 11h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Set a session goal</h3>
+            <p>Write what you mean to do and choose a focus duration. A clear intention gives Kalbi useful context.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-top"><span class="step-index">02 / CONTEXT</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M2.5 10s2.7-4.5 7.5-4.5 7.5 4.5 7.5 4.5-2.7 4.5-7.5 4.5S2.5 10 2.5 10Z" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/></svg></span></div>
+            <h3>Kalbi checks your activity</h3>
+            <p>AI compares active Chrome tabs—and optionally your Windows screen—to the goal you set for this session.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-top"><span class="step-index">03 / RECOVER</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v7l4 2M17 10a7 7 0 1 1-2-4.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <h3>Interrupt the drift</h3>
+            <p>Off-goal tabs can close; desktop apps can minimize or close. A brief countdown gives you a chance to override. Saved focus logs and insights are planned for Pro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section product-section" id="download">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Pick your setup</div>
+          <h2>Browser focus, with a desktop partner.</h2>
+          <p>Start with the free Chrome extension. Add the Windows app to bring focus checks to desktop windows and manage your session from one place.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-card">
+            <div class="compare-head">
+              <div class="compare-title-group">
+                <span class="compare-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.4"/><path d="m4 7.4 4.1 7.1m7.8-10.2-3.7 4.2m2.3 6.2 4.1 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+                <div><h3>Chrome Extension</h3><p>Focus guard for browser tabs</p></div>
+              </div>
+              <span class="tier-tag">FREE</span>
+            </div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Checks active Chrome tabs against your session intention</span></li>
+              <li><span class="check">✓</span><span>Can close a tab judged off-goal after a short countdown</span></li>
+              <li><span class="check">✓</span><span>Quick install from the Chrome Web Store</span></li>
+              <li><span class="check">✓</span><span>Pairs with Kalbi for session status and the override flow</span></li>
+            </ul>
+            <a class="button button-secondary" data-url="chrome" href="#">Get the free extension <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+
+          <article class="compare-card featured">
+            <div class="compare-head">
+              <div class="compare-title-group">
+                <span class="compare-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="1.7" stroke="currentColor" stroke-width="1.4"/><path d="M8 21h8m-4-4v4M6 8h12m-12 3h7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+                <div><h3>Windows Desktop App</h3><p>Screen-aware focus companion</p></div>
+              </div>
+              <span class="tier-tag">BETA · .EXE</span>
+            </div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Runs the focus timer and local companion service</span></li>
+              <li><span class="check">✓</span><span>Optional AI checks for active Windows apps and screen content</span></li>
+              <li><span class="check">✓</span><span>Can minimize or close a desktop app after the override countdown</span></li>
+              <li><span class="check">✓</span><span>Designed to pair with the free Chrome extension</span></li>
+            </ul>
+            <a class="button button-primary" data-url="windows" href="#">Download for Windows (.exe) <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v9m0 0 3.2-3.2M10 12 6.8 8.8M4 14v2.5h12V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p class="smartscreen">Unsigned beta build. If Windows warns you, click <strong>More info → Run anyway</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="setup">
+      <div class="setup-grid wrap">
+        <div class="section-heading">
+          <div class="eyebrow">A few minutes to focus</div>
+          <h2>Set it up. Start a session.</h2>
+          <p>Kalbi is an early beta. The desktop companion and Chrome extension work together; install both for the complete experience.</p>
+        </div>
+        <div>
+          <div class="setup-card">
+            <div class="setup-step"><span class="setup-num">01</span><div><h3>Install the Windows app</h3><p>Download the latest release, extract the ZIP, and open <code>Kalbi.exe</code>.</p></div></div>
+            <div class="setup-step"><span class="setup-num">02</span><div><h3>Add your Gemini API key</h3><p>In Kalbi, open AI Settings and paste a key from Google AI Studio. The beta stores it in your Windows user profile; Google may apply its own API usage limits or charges.</p></div></div>
+            <div class="setup-step"><span class="setup-num">03</span><div><h3>Install the Chrome extension</h3><p>Open its Chrome Web Store listing and choose Add to Chrome. Pin Kalbi to your toolbar.</p></div></div>
+            <div class="setup-step"><span class="setup-num">04</span><div><h3>Choose a goal and start</h3><p>Keep the desktop app open, enter your intention, choose a duration, and start Focus Mode.</p></div></div>
+          </div>
+          <div class="privacy-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 4.7v4.6c0 3.6-2.4 6.6-6 8.2-3.6-1.6-6-4.6-6-8.2V4.7l6-2.2Z" stroke="currentColor" stroke-width="1.4"/><path d="M10 7v3m0 2v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span><strong>Know what the beta sends:</strong> Chrome tab titles and URLs are sent to Google Gemini for evaluation. If you enable Desktop Screen Vision, a compressed screenshot is sent too. Keep screen vision off for sensitive work.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section video-section" id="demo">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">See Kalbi in action</div>
+          <h2>A minute from intention to intervention.</h2>
+          <p>Watch how a focus session starts, how Kalbi spots a detour, and how you can override when the tab is part of the work.</p>
+        </div>
+        <div class="video-frame"><iframe id="demo-video" src="https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID" title="Kalbi product demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+        <div class="video-caption"><span>PRODUCT WALKTHROUGH · 45–60 SEC</span><span>YOUTUBE EMBED · VIDEO URL SET IN CONFIG</span></div>
+      </div>
+    </section>
+
+    <section class="bottom-cta">
+      <div class="cta-panel wrap">
+        <div><h2>Give your next session a guardrail.</h2><p>Start with the free Chrome extension and add desktop focus when you’re ready.</p></div>
+        <a class="button button-primary" data-url="chrome" href="#">Add to Chrome — Free <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <div class="footer-left"><a class="footer-brand" href="#top">kalbi</a><span>© <span id="year"></span> Lemi Melkamu</span><span class="version">v0.1.0</span></div>
+      <div class="footer-right"><span>Have feedback?</span><a class="text-link" data-url="feedback" href="#">Share feedback / join the waitlist ↗</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = Object.freeze({
+      CHROME_WEB_STORE_URL: "https://chromewebstore.google.com/detail/REPLACE_WITH_ID",
+      GITHUB_RELEASE_EXE_URL: "https://github.com/lemidb/kalbi-onboarding/releases/latest",
+      YOUTUBE_DEMO_EMBED_URL: "https://www.youtube.com/embed/REPLACE_WITH_VIDEO_ID",
+      FEEDBACK_WAITLIST_URL: "https://REPLACE_WITH_FORM_URL"
+    });
+
+    const destinations = {
+      chrome: CONFIG.CHROME_WEB_STORE_URL,
+      windows: CONFIG.GITHUB_RELEASE_EXE_URL,
+      feedback: CONFIG.FEEDBACK_WAITLIST_URL
+    };
+
+    document.querySelectorAll("[data-url]").forEach((link) => {
+      const url = destinations[link.dataset.url];
+      if (url) link.href = url;
+    });
+
+    document.getElementById("demo-video").src = CONFIG.YOUTUBE_DEMO_EMBED_URL;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
