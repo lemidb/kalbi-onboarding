@@ -21,3 +21,13 @@ The page assigns those URLs to all matching links and the demo iframe. Replace e
 4. Choose the `main` branch and `/ (root)` folder, then save.
 
 GitHub Pages serves `index.html` directly. No build command is needed. The demo embed and outbound calls are served by YouTube and the configured providers; this repository contains no executable, archive, or video assets.
+
+## Images to drop in `assets/`
+
+Add these real Kalbi PNG images at the listed paths; keep the filenames exact:
+
+- [ ] `assets/kalbi_app_icon.png` — navbar brand icon, footer icon, and favicon.
+- [ ] `assets/kalbi_chrome_extension.png` — Chrome extension preview.
+- [ ] `assets/kalbi_desktop_app.png` — Windows desktop app showcase.
+
+The page uses `object-fit: contain` so screenshots stay uncropped. These image files are intentionally not included in this repository yet.
