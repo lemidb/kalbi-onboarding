@@ -1,33 +1,43 @@
 # Kalbi onboarding and launch site
 
-A single-file, responsive onboarding and launch page for Kalbi. It uses inline HTML, CSS, and JavaScript; there is no package manager or build step.
+The Kalbi landing page, built with **React + Vite** and deployed on **Vercel**. Dark,
+restrained, Nike-style product showcase with the app screenshot as the hero object.
 
-## Update the external URLs
+## Develop
 
-Open `index.html` and edit the `CONFIG` object at the top of its `<script>` tag:
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build to dist/
+npm run preview  # serve the production build locally
+```
+
+## Deploy (Vercel)
+
+Vercel auto-detects Vite. Framework preset **Vite**, build command `npm run build`,
+output directory `dist`. Connect the GitHub repo and every push to `main` deploys.
+
+> The old GitHub Pages deployment is superseded. Disable **Settings → Pages** so the
+> stale build at `lemidb.github.io/kalbi-onboarding` doesn't serve a broken page.
+
+## Update the external links
+
+Edit `src/config.js`:
 
 - `CHROME_WEB_STORE_URL` — the published Chrome Web Store listing.
-- `GITHUB_RELEASE_EXE_URL` — the latest Windows desktop release.
-- `YOUTUBE_DEMO_EMBED_URL` — the YouTube embed URL for the product walkthrough.
-- `FEEDBACK_WAITLIST_URL` — the feedback or waitlist form.
+- `WINDOWS_EXE_URL` — the portable `Kalbi.exe`, a GitHub Release asset. Bump
+  `RELEASE_TAG` when you cut a new build.
+- `FEEDBACK_URL` — feedback / waitlist link.
+- `VERSION` — shown in the footer.
 
-The page assigns those URLs to all matching links and the demo iframe. Replace each placeholder before sharing the site publicly.
+## Assets
 
-## Enable GitHub Pages
+Screenshots and icons live in `public/assets/` and are referenced as `/assets/...`:
 
-1. Push this repository to GitHub.
-2. Open **Settings → Pages** in the repository.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Choose the `main` branch and `/ (root)` folder, then save.
+- `kalbi-hero.png` — hero product shot (focus session with the 25-minute timer).
+- `kalbi-home.png` — full desktop app view, used in the Windows card.
+- `kalbi_chrome_extension.png` — Chrome extension popup.
+- `kalbi_app_icon.png` — brand icon and favicon.
 
-GitHub Pages serves `index.html` directly. No build command is needed. The demo embed and outbound calls are served by YouTube and the configured providers; this repository contains no executable, archive, or video assets.
-
-## Images to drop in `assets/`
-
-Add these real Kalbi PNG images at the listed paths; keep the filenames exact:
-
-- [ ] `assets/kalbi_app_icon.png` — navbar brand icon, footer icon, and favicon.
-- [ ] `assets/kalbi_chrome_extension.png` — Chrome extension preview.
-- [ ] `assets/kalbi_desktop_app.png` — Windows desktop app showcase.
-
-The page uses `object-fit: contain` so screenshots stay uncropped. These image files are intentionally not included in this repository yet.
+The in-app screenshots are generated offscreen from the Kalbi desktop app; regenerate
+them from the app repo's screenshot harness when the UI changes.
