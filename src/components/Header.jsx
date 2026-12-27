@@ -15,11 +15,12 @@ export default function Header() {
         </a>
         <div className="nav-links">
           <a href="#how-it-works">How it works</a>
+          <a href="#features">Features</a>
           <a href="#download">Download</a>
           <a href="#setup">Setup</a>
         </div>
-        <a className="button button-primary nav-cta" href={CONFIG.CHROME_WEB_STORE_URL} target="_blank" rel="noreferrer">
-          Add to Chrome <ArrowRight />
+        <a className="button button-primary nav-cta" href={CONFIG.WINDOWS_EXE_URL}>
+          Download <ArrowRight />
         </a>
       </nav>
     </header>
