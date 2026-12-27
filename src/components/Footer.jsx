@@ -2,22 +2,17 @@ import { CONFIG } from "../config.js";
 
 export default function Footer() {
   return (
-    <footer>
+    <footer className="on-ink">
       <div className="footer-inner wrap">
-        <div className="footer-left">
-          <a className="footer-brand" href="#top">
-            <img className="footer-icon" src="/assets/kalbi_app_icon.png" alt="" />
-            kalbi
-          </a>
-          <span>© {new Date().getFullYear()} Lemi Melkamu</span>
-          <span className="version">v{CONFIG.VERSION}</span>
-        </div>
-        <div className="footer-right">
-          <span>Have feedback?</span>
-          <a className="text-link" href={CONFIG.FEEDBACK_URL} target="_blank" rel="noreferrer">
-            Share feedback / join the waitlist ↗
-          </a>
-        </div>
+        <p>
+          Kalbi comes from <i lang="om">Qalbii</i>: mind, consciousness and presence.
+        </p>
+        <ul>
+          <li><a href="/setup/">Setup guide</a></li>
+          <li><a href={CONFIG.FEEDBACK_URL} target="_blank" rel="noreferrer">Share feedback</a></li>
+          <li>Version {CONFIG.VERSION} beta</li>
+          <li>© {new Date().getFullYear()} Lemi Melkamu</li>
+        </ul>
       </div>
     </footer>
   );

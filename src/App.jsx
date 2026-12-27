@@ -1,25 +1,22 @@
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
-import StatsBand from "./components/StatsBand.jsx";
-import HowItWorks from "./components/HowItWorks.jsx";
-import Bento from "./components/Bento.jsx";
-import Platforms from "./components/Platforms.jsx";
-import Setup from "./components/Setup.jsx";
-import CTA from "./components/CTA.jsx";
+import Session from "./components/Session.jsx";
+import Pieces from "./components/Pieces.jsx";
+import Privacy from "./components/Privacy.jsx";
+import Closing from "./components/Closing.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
   return (
     <>
+      <a className="skip-link" href="#top">Skip to content</a>
       <Header />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <Hero />
-        <StatsBand />
-        <HowItWorks />
-        <Bento />
-        <Platforms />
-        <Setup />
-        <CTA />
+        <Session />
+        <Pieces />
+        <Privacy />
+        <Closing />
       </main>
       <Footer />
     </>
