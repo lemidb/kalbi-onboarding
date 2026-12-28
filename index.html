@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF7A3D">
-  <meta name="description" content="Kalbi notices the moment you wander off your work, gives you five seconds to decide, then closes the tab. Free beta for Windows and Chrome.">
+  <meta name="description" content="A tab, a game, a group chat: when something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen. Free beta for Windows and Chrome.">
   <meta property="og:title" content="You’ll drift. Kalbi brings you back.">
-  <meta property="og:description" content="Kalbi notices the moment you wander off your work, gives you five seconds to decide, then closes the tab. Free beta for Windows and Chrome.">
+  <meta property="og:description" content="A tab, a game, a group chat: when something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen. Free beta for Windows and Chrome.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lemidb.github.io/kalbi-onboarding/">
   <meta property="og:image" content="https://lemidb.github.io/kalbi-onboarding/assets/kalbi-home.png">
@@ -145,7 +145,18 @@ h3 { font: 600 1.25rem/1.3 var(--display); }
 .demo-tabs button.is-closed { text-decoration: line-through; color: var(--slate); }
 .demo-tabs button:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
 .demo-page { height: 262px; padding: clamp(20px, 3vw, 36px); font-size: 1rem; }
-.demo-checkin { position: absolute; right: 14px; bottom: 14px; width: min(370px, calc(100% - 28px)); animation: arrive 0.35s var(--spring); }
+.demo-app { position: absolute; inset: 64px 14px 66px; overflow: hidden; border-radius: 10px; background: #1b2540; color: #fff; box-shadow: 0 12px 30px rgb(11 18 36 / 0.35); }
+.demo-app > b { display: block; padding: 10px 16px; background: #2b385c; font-size: 0.9375rem; font-weight: 600; }
+.app-chat { display: grid; justify-items: start; gap: var(--s1); padding: var(--s2); }
+.app-chat li { padding: 8px 14px; border-radius: 4px 14px 14px; background: #35446d; font-size: 0.9375rem; }
+.app-game svg { display: block; width: min(420px, 100%); margin-inline: auto; padding-top: var(--s1); color: #b4c0d6; }
+.demo-taskbar { display: flex; align-items: center; gap: 4px; padding: 4px 8px; background: #c7d1e4; font-size: 0.9375rem; }
+.demo-taskbar span { padding-inline: 12px 8px; color: #3b4966; }
+.demo-taskbar button { min-height: 44px; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.demo-taskbar button:hover { background: rgb(248 250 254 / 0.55); }
+.demo-taskbar button[aria-pressed="true"] { background: var(--paper); font-weight: 600; }
+.demo-taskbar button:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
+.demo-checkin { position: absolute; right: 14px; bottom: 66px; width: min(370px, calc(100% - 28px)); animation: arrive 0.35s var(--spring); }
 @keyframes arrive { from { transform: translateY(20px); opacity: 0; } }
 .demo-status { margin-top: var(--s2); min-height: 1.55em; font-size: 1rem; font-weight: 600; color: var(--app-muted); }
 .demo-status.on { color: var(--app-green); }
@@ -220,6 +231,9 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
   .extension img { width: 220px; }
   .demo-page { height: 330px; }
   .demo-tabs button { flex: 1 1 0; padding-inline: 8px; }
+  .demo-taskbar { padding-inline: 4px; white-space: nowrap; }
+  .demo-taskbar span { padding-inline: 4px; font-size: 0.8125rem; }
+  .demo-taskbar button { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -318,13 +332,13 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         </h1>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="lead">Kalbi notices the moment you wander off your work. It gives you five seconds to decide, then closes the tab, while there's still a day to save.</p>
+            <p class="lead">A tab, a game, a group chat. When something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen, while there's still a day to save.</p>
             <div class="get">
               <a class="button" data-get="app" href="https://github.com/lemidb/kalbi-onboarding/releases/download/v0.1.1/Kalbi-Windows-x64.exe"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7.4v7.4H2V2Zm8.6 0H18v7.4h-7.4V2ZM2 10.6h7.4V18H2v-7.4Zm8.6 0H18V18h-7.4v-7.4Z"/></svg> Download for Windows</a>
               <a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> Add to Chrome</a>
             </div>
-            <p class="fine" data-note>Get both: the app does the checking, and the extension shows it your tabs. Free beta, no account, no card.</p>
-            <p class="demo-hint">Feel it for yourself: open the guitar lesson while you're meant to be writing.</p>
+            <p class="fine" data-note>The Windows app covers your desktop, and the extension covers your Chrome tabs. Free beta, no account, no card. Desktop checks are free for 14 days.</p>
+            <p class="demo-hint">Feel it for yourself: open the group chat while you're meant to be writing.</p>
           </div>
 
           <section class="demo" aria-label="Try Kalbi">
@@ -358,6 +372,19 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
                   <li><b>18:10</b><i></i><b>20:55</b><span>Direct</span></li>
                 </ul>
               </div>
+              <div class="demo-app" data-page="chat" aria-hidden="true" hidden>
+                <b>Group chat</b>
+                <ul class="app-chat"><li>who's around tonight?</li><li>you have to see this</li><li>ok last one, I promise</li></ul>
+              </div>
+              <div class="demo-app" data-page="game" aria-hidden="true" hidden>
+                <b>Space game</b>
+                <div class="app-game"><svg viewBox="0 0 320 120" fill="currentColor"><path d="M160 74 174 106 160 98 146 106Z"/><path d="M158 48h4v16h-4zM158 22h4v16h-4z"/><circle cx="66" cy="34" r="13"/><circle cx="238" cy="26" r="9"/><circle cx="276" cy="72" r="16"/><circle cx="104" cy="82" r="7"/></svg></div>
+              </div>
+              <div class="demo-taskbar" role="group" aria-label="Open a desktop app">
+                <span aria-hidden="true">Desktop apps</span>
+                <button type="button" data-tab="chat" aria-pressed="false">Group chat</button>
+                <button type="button" data-tab="game" aria-pressed="false">Space game</button>
+              </div>
               <div class="demo-checkin" hidden>
                 <div class="checkin">
                   <div class="checkin-top"><span>Gentle check-in</span><span data-countdown></span></div>
@@ -384,7 +411,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         </div>
         <div class="year" id="year" aria-hidden="true"></div>
         <p class="cost-result" id="cost-result" role="status">That's 30 working days a year. It's as if you stopped on November 15.</p>
-        <p class="lead">Nobody decides to lose that. It goes fifteen minutes at a time, and then it's evening and the thing you cared about is still open in the first tab.</p>
+        <p class="lead">Nobody decides to lose that. It goes fifteen minutes at a time, and then it's evening and the thing you cared about is still waiting where you left it.</p>
         <p class="fine">Each square is one working day: 240 in a year, eight hours each. The number is yours, not a statistic.</p>
       </div>
     </section>
@@ -395,8 +422,8 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         <p class="lead relief">Autoplay and endless feeds are designed to keep you there, so trying harder is an unfair fight. What you're missing is a tap on the shoulder while you can still turn back. Here's how that looks in one 25-minute block.</p>
         <ol class="moments">
           <li><time>00:00</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H120" vector-effect="non-scaling-stroke"/></svg><h3>You name the work</h3><p>One plain line, like “Coding Python, docs are fine”. Kalbi judges everything against it.</p></li>
-          <li><time>12:40</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C10 -2 20 -2 30 12 S50 26 60 12 S80 -2 90 12 S110 26 120 12" vector-effect="non-scaling-stroke"/></svg><h3>You drift</h3><p>A few seconds after you switch tabs, Kalbi compares the new one with your goal. The nudge comes at the first detour, not the tenth.</p></li>
-          <li><time>12:45</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H120" vector-effect="non-scaling-stroke"/></svg><h3>You choose</h3><p>Do nothing and the tab closes. If you really need it, one press keeps it open. No scolding.</p></li>
+          <li><time>12:40</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C10 -2 20 -2 30 12 S50 26 60 12 S80 -2 90 12 S110 26 120 12" vector-effect="non-scaling-stroke"/></svg><h3>You drift</h3><p>Soon after you switch, Kalbi compares the new tab or app with your goal. The nudge comes at the first detour, not the tenth.</p></li>
+          <li><time>12:45</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H120" vector-effect="non-scaling-stroke"/></svg><h3>You choose</h3><p>Do nothing and the distraction goes: tabs close, apps minimize. If you really need it, one press keeps it open. No scolding.</p></li>
           <li><time>25:00</time><svg class="attention-line" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12H120" vector-effect="non-scaling-stroke"/></svg><h3>The block is done</h3><p>You did what you said you would. Your streak grows, and your five-minute break is one you earned.</p></li>
         </ol>
       </div>
@@ -408,14 +435,14 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
           <img src="assets/kalbi-home.png" alt="Kalbi on Windows during a focus block: a 25-minute timer, a 12-day streak and two check-ins" width="1108" height="2186">
         </figure>
         <div class="pieces-copy">
-          <h2>Two halves. Get both.</h2>
+          <h2>It guards your whole screen, not just your browser</h2>
           <h3>Kalbi for Windows</h3>
-          <p>Runs your timer, keeps your streak and does the checking. With desktop focus checks on, it also notices when you drift into another app, and minimizes it.</p>
+          <p>Runs your timer, keeps your streak and does the checking. Turn on desktop focus checks and it covers your apps too: games, chat, streaming, whatever isn't the work. After the five seconds the app is minimized. You can have Kalbi close it instead, but save your work first.</p>
           <div class="extension">
             <img src="assets/kalbi_chrome_extension.png" alt="The Kalbi extension popup showing that the desktop app is connected" width="328" height="390">
             <div>
               <h3>Kalbi for Chrome</h3>
-              <p>Shows the app which tab you're on, and closes the ones you don't keep. On its own it does nothing, so keep Kalbi for Windows open.</p>
+              <p>Covers your browser. It shows Kalbi which tab you're on, and closes the ones that pull you away. It needs Kalbi for Windows open to work.</p>
             </div>
           </div>
           <table>
@@ -423,7 +450,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
             <tbody>
               <tr><th scope="row">Timer, streaks and XP</th><td>Free</td></tr>
               <tr><th scope="row">Tab checks in Chrome</th><td>Free</td></tr>
-              <tr><th scope="row">Desktop focus checks</th><td>Free for 14 days, then part of Kalbi Pro</td></tr>
+              <tr><th scope="row">Desktop focus checks for your apps</th><td>Free for 14 days, then part of Kalbi Pro</td></tr>
             </tbody>
           </table>
           <p class="fine">The 14 days start when you first open Kalbi. When they end, desktop checks switch off and everything else keeps working.</p>
@@ -470,8 +497,8 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         <ol class="setup-steps">
           <li><h3>Open Kalbi</h3><p>Run <strong>Kalbi-Windows-x64.exe</strong>. There's no installer. If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>; the beta isn't code-signed yet.</p></li>
           <li><h3>Connect Chrome</h3><p><a href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer">Add the extension</a> and pin it. Click its icon and look for <strong>Connected</strong>.</p></li>
-          <li><h3>Start a block</h3><p>In the Kalbi window, say what you're working on, pick a length and press <strong>Start focus</strong>.</p></li>
-          <li><h3>Drift on purpose</h3><p>Open something off goal and stay there. The check-in appears in the top right of your screen.</p></li>
+          <li><h3>Start a block</h3><p>In the Kalbi window, say what you're working on, pick a length and press <strong>Start focus</strong>. To cover your apps too, turn on <strong>Desktop focus checks</strong>.</p></li>
+          <li><h3>Drift on purpose</h3><p>Open a tab or an app that's off goal and stay there. The check-in appears in the top right of your screen.</p></li>
         </ol>
       </div>
     </section>
@@ -493,8 +520,8 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       </div>
       <ol class="thanks-steps">
         <li id="step-app"><h3>Open Kalbi</h3><p>Run <strong>Kalbi-Windows-x64.exe</strong> from your downloads. If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>; the beta isn't code-signed yet.</p><a class="button quiet" data-get="app" href="https://github.com/lemidb/kalbi-onboarding/releases/download/v0.1.1/Kalbi-Windows-x64.exe"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7.4v7.4H2V2Zm8.6 0H18v7.4h-7.4V2ZM2 10.6h7.4V18H2v-7.4Zm8.6 0H18V18h-7.4v-7.4Z"/></svg> <span>Download for Windows</span></a></li>
-        <li id="step-ext"><h3>Connect Chrome</h3><p>Add the extension and pin it, so Kalbi can see when you wander.</p><a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> <span>Add to Chrome</span></a></li>
-        <li><h3>Keep your word</h3><p>Paste your goal into Kalbi and start the <strong>5-min Micro-Sprint</strong>.</p></li>
+        <li id="step-ext"><h3>Connect Chrome</h3><p>Add the extension and pin it, so Kalbi covers your tabs.</p><a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> <span>Add to Chrome</span></a></li>
+        <li><h3>Keep your word</h3><p>Paste your goal into Kalbi and start the <strong>5-min Micro-Sprint</strong>. Turn on <strong>Desktop focus checks</strong> to cover your apps too.</p></li>
       </ol>
     </div>
   </dialog>
@@ -548,12 +575,14 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       headline.getBoundingClientRect();
       headline.classList.remove("adrift", "instant");
 
-      /* Demo: the same tab gets a different answer when the goal changes. */
+      /* Demo: the same tab gets a different answer when the goal changes. Tabs close, apps minimize. */
       const COUNTDOWN = 5;
       const ITEMS = {
         report: { tab: "Project report", back: "the report", good: "You're right in your draft. Keep going.", detour: "The report can wait a little." },
         guitar: { tab: "Guitar lesson", back: "the solo", good: "That lesson is exactly the plan. Enjoy it.", detour: "A guitar lesson slipped in." },
         trip: { tab: "Flight search", back: "the booking", good: "Flights are what you came for. Keep looking.", detour: "Looks like a trip is calling." },
+        chat: { tab: "Group chat", app: true, detour: "The group chat found you." },
+        game: { tab: "Space game", app: true, detour: "One quick round, was it?" },
       };
       const status = $(".demo-status");
       const checkin = $(".demo-checkin");
@@ -581,25 +610,26 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       };
       const tick = (seconds) => {
         if (seconds === 0) {
+          const { app } = ITEMS[tab];
           settle();
-          showTab(goal, tab);
-          return say("on", `Tab closed. You're back on ${ITEMS[goal].back}.`);
+          showTab(goal, app ? "" : tab);
+          return say("on", `${app ? "App minimized" : "Tab closed"}. You're back on ${ITEMS[goal].back}.`);
         }
-        $("[data-countdown]").textContent = `Closing in ${seconds}s`;
+        $("[data-countdown]").textContent = `${ITEMS[tab].app ? "Minimizing" : "Closing"} in ${seconds}s`;
         bar.style.transform = `scaleX(${seconds / COUNTDOWN})`;
         timer = setTimeout(() => tick(seconds - 1), 1000);
       };
       const check = () => {
         settle();
         showTab(tab);
-        say("", "Kalbi is checking this tab");
+        say("", `Kalbi is checking this ${ITEMS[tab].app ? "app" : "tab"}`);
         timer = setTimeout(() => {
           if (goal === tab) return say("on", `On track. ${ITEMS[goal].good}`);
           $(".checkin-message").textContent = `${ITEMS[tab].detour} Ready to head back to ${ITEMS[goal].back}?`;
-          $(".checkin-target").textContent = `Tab: ${ITEMS[tab].tab}`;
+          $(".checkin-target").textContent = `${ITEMS[tab].app ? "App" : "Tab"}: ${ITEMS[tab].tab}`;
           checkin.hidden = false;
           headline.classList.add("adrift");
-          say("off", "Off track. Wait five seconds, or keep the tab.");
+          say("off", "Off track. Wait five seconds, or keep it open.");
           tick(COUNTDOWN);
         }, 600);
       };
@@ -608,7 +638,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       $$("[name=goal]").forEach((r) => r.addEventListener("change", () => { goal = r.value; check(); }));
       $("[data-keep]").addEventListener("click", () => {
         settle();
-        say("on", "Kept open. Kalbi leaves this site alone for five minutes.");
+        say("on", `Kept open. Kalbi leaves this ${ITEMS[tab].app ? "app" : "site"} alone for five minutes.`);
       });
 
       /* The cost: lost working days fall out of line. */
@@ -650,7 +680,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       const openThanks = () => {
         $("#thanks-lead").textContent = got.app
           ? got.ext
-            ? "You have both halves. Now decide what your next five minutes are for."
+            ? "You have both. Now decide what your next five minutes are for."
             : "Kalbi is downloading. While it does, decide what your next five minutes are for."
           : "The Chrome Web Store opened in a new tab. The extension needs Kalbi for Windows too, so download that next.";
         $("#step-app .button span").textContent = got.app ? "Download again" : "Download for Windows";
@@ -722,7 +752,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
           });
           group.replaceChildren(button, note);
         });
-        $("[data-note]").textContent = "Kalbi runs on Windows with Chrome, so set it up on your PC. Free beta, no account, no card.";
+        $("[data-note]").textContent = "Kalbi runs on Windows and covers your desktop apps and Chrome tabs, so set it up on your PC. Free beta, no account, no card. Desktop checks are free for 14 days.";
       }
     })();
   </script>
