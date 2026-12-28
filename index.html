@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FF7A3D">
-  <meta name="description" content="A tab, a game, a group chat: when something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen. Free beta for Windows and Chrome.">
+  <meta name="description" content="Kalbi is a focus app for Windows. Tell it what you're working on, and when a website or an app pulls you away, it gives you five seconds to decide, then takes it off your screen.">
   <meta property="og:title" content="You’ll drift. Kalbi brings you back.">
-  <meta property="og:description" content="A tab, a game, a group chat: when something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen. Free beta for Windows and Chrome.">
+  <meta property="og:description" content="Kalbi is a focus app for Windows. Tell it what you're working on, and when a website or an app pulls you away, it gives you five seconds to decide, then takes it off your screen.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lemidb.github.io/kalbi-onboarding/">
   <meta property="og:image" content="https://lemidb.github.io/kalbi-onboarding/assets/kalbi-home.png">
@@ -199,11 +199,6 @@ h3 { font: 600 1.25rem/1.3 var(--display); }
 .extension { display: grid; grid-template-columns: 190px 1fr; gap: var(--s3); align-items: center; margin-block: var(--s4); }
 .extension img { border-radius: 8px; }
 .extension a { display: inline-block; padding-block: 10px; font-weight: 600; }
-table { width: 100%; border-collapse: collapse; }
-caption { padding-bottom: 10px; text-align: left; font: 600 1.25rem/1.3 var(--display); }
-th, td { padding: 14px 0; border-top: 1px solid #3b4966; text-align: left; font-weight: 400; vertical-align: top; }
-td { padding-left: var(--s2); font-weight: 600; }
-table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
 
 /* ---------- Privacy ---------- */
 .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) clamp(32px, 6vw, 96px); margin-top: var(--s4); }
@@ -332,13 +327,13 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         </h1>
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="lead">A tab, a game, a group chat. When something pulls you off your work, Kalbi gives you five seconds to decide, then takes it off your screen, while there's still a day to save.</p>
+            <p class="lead">Kalbi is a focus app for Windows. You tell it what you're working on. When a website, a game or a chat pulls you away, it gives you five seconds to decide, then takes the distraction off your screen.</p>
             <div class="get">
               <a class="button" data-get="app" href="https://github.com/lemidb/kalbi-onboarding/releases/download/v0.1.1/Kalbi-Windows-x64.exe"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7.4v7.4H2V2Zm8.6 0H18v7.4h-7.4V2ZM2 10.6h7.4V18H2v-7.4Zm8.6 0H18V18h-7.4v-7.4Z"/></svg> Download for Windows</a>
               <a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> Add to Chrome</a>
             </div>
-            <p class="fine" data-note>The Windows app covers your desktop, and the extension covers your Chrome tabs. Free beta, no account, no card. Desktop checks are free for 14 days.</p>
-            <p class="demo-hint">Feel it for yourself: open the group chat while you're meant to be writing.</p>
+            <p class="fine" data-note>Start with the Windows app. If you browse in Chrome, add the extension so Kalbi can see your tabs. No account, no card.</p>
+            <p class="demo-hint">Try it here: you're writing a report. Open the group chat and see what Kalbi does.</p>
           </div>
 
           <section class="demo" aria-label="Try Kalbi">
@@ -435,25 +430,16 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
           <img src="assets/kalbi-home.png" alt="Kalbi on Windows during a focus block: a 25-minute timer, a 12-day streak and two check-ins" width="1108" height="2186">
         </figure>
         <div class="pieces-copy">
-          <h2>It guards your whole screen, not just your browser</h2>
+          <h2>A focus timer that guards your screen</h2>
           <h3>Kalbi for Windows</h3>
-          <p>Runs your timer, keeps your streak and does the checking. Turn on desktop focus checks and it covers your apps too: games, chat, streaming, whatever isn't the work. After the five seconds the app is minimized. You can have Kalbi close it instead, but save your work first.</p>
+          <p>This is the main app. Say what you're working on, start the timer, and Kalbi keeps an eye on what you open. Switch on desktop focus checks, and an app that isn't part of the work, like a game or a chat, is minimized after a five-second warning. You can have Kalbi close it instead, but save your work first.</p>
           <div class="extension">
             <img src="assets/kalbi_chrome_extension.png" alt="The Kalbi extension popup showing that the desktop app is connected" width="328" height="390">
             <div>
-              <h3>Kalbi for Chrome</h3>
-              <p>Covers your browser. It shows Kalbi which tab you're on, and closes the ones that pull you away. It needs Kalbi for Windows open to work.</p>
+              <h3>The Chrome extension</h3>
+              <p>A small add-on for your browser. It tells Kalbi which tab you're on, and closes the tab if it's a distraction. It only works while Kalbi for Windows is open.</p>
             </div>
           </div>
-          <table>
-            <caption>What it costs</caption>
-            <tbody>
-              <tr><th scope="row">Timer, streaks and XP</th><td>Free</td></tr>
-              <tr><th scope="row">Tab checks in Chrome</th><td>Free</td></tr>
-              <tr><th scope="row">Desktop focus checks for your apps</th><td>Free for 14 days, then part of Kalbi Pro</td></tr>
-            </tbody>
-          </table>
-          <p class="fine">The 14 days start when you first open Kalbi. When they end, desktop checks switch off and everything else keeps working.</p>
           <div class="get">
             <a class="button" data-get="app" href="https://github.com/lemidb/kalbi-onboarding/releases/download/v0.1.1/Kalbi-Windows-x64.exe"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7.4v7.4H2V2Zm8.6 0H18v7.4h-7.4V2ZM2 10.6h7.4V18H2v-7.4Zm8.6 0H18V18h-7.4v-7.4Z"/></svg> Download for Windows</a>
             <a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> Add to Chrome</a>
@@ -496,8 +482,8 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
         </div>
         <ol class="setup-steps">
           <li><h3>Open Kalbi</h3><p>Run <strong>Kalbi-Windows-x64.exe</strong>. There's no installer. If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>; the beta isn't code-signed yet.</p></li>
-          <li><h3>Connect Chrome</h3><p><a href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer">Add the extension</a> and pin it. Click its icon and look for <strong>Connected</strong>.</p></li>
-          <li><h3>Start a block</h3><p>In the Kalbi window, say what you're working on, pick a length and press <strong>Start focus</strong>. To cover your apps too, turn on <strong>Desktop focus checks</strong>.</p></li>
+          <li><h3>Connect Chrome</h3><p><a href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer">Add the extension</a> so Kalbi can see your tabs, and pin it. Click its icon and look for <strong>Connected</strong>.</p></li>
+          <li><h3>Start a block</h3><p>In the Kalbi window, say what you're working on, pick a length and press <strong>Start focus</strong>. Tick <strong>Desktop focus checks</strong> if you want Kalbi to check your apps as well as your tabs.</p></li>
           <li><h3>Drift on purpose</h3><p>Open a tab or an app that's off goal and stay there. The check-in appears in the top right of your screen.</p></li>
         </ol>
       </div>
@@ -520,8 +506,8 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       </div>
       <ol class="thanks-steps">
         <li id="step-app"><h3>Open Kalbi</h3><p>Run <strong>Kalbi-Windows-x64.exe</strong> from your downloads. If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>; the beta isn't code-signed yet.</p><a class="button quiet" data-get="app" href="https://github.com/lemidb/kalbi-onboarding/releases/download/v0.1.1/Kalbi-Windows-x64.exe"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 2h7.4v7.4H2V2Zm8.6 0H18v7.4h-7.4V2ZM2 10.6h7.4V18H2v-7.4Zm8.6 0H18V18h-7.4v-7.4Z"/></svg> <span>Download for Windows</span></a></li>
-        <li id="step-ext"><h3>Connect Chrome</h3><p>Add the extension and pin it, so Kalbi covers your tabs.</p><a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> <span>Add to Chrome</span></a></li>
-        <li><h3>Keep your word</h3><p>Paste your goal into Kalbi and start the <strong>5-min Micro-Sprint</strong>. Turn on <strong>Desktop focus checks</strong> to cover your apps too.</p></li>
+        <li id="step-ext"><h3>Connect Chrome</h3><p>Add the extension and pin it. It lets Kalbi see which tab you're on.</p><a class="button quiet" data-get="ext" href="https://chromewebstore.google.com/detail/jdajgephfadpjjmgpcebefokkkmbhnnf?utm_source=item-share-cb" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="8"/><circle cx="10" cy="10" r="3.2"/><path d="M10 6.800h7.300M7.200 11.600 3.600 5.300M12.800 11.600 9.200 17.900"/></svg> <span>Add to Chrome</span></a></li>
+        <li><h3>Keep your word</h3><p>Paste your goal into Kalbi and start the <strong>5-min Micro-Sprint</strong>. Tick <strong>Desktop focus checks</strong> if you want it to check your apps as well as your tabs.</p></li>
       </ol>
     </div>
   </dialog>
@@ -680,7 +666,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
       const openThanks = () => {
         $("#thanks-lead").textContent = got.app
           ? got.ext
-            ? "You have both. Now decide what your next five minutes are for."
+            ? "You have the app and the extension. Now decide what your next five minutes are for."
             : "Kalbi is downloading. While it does, decide what your next five minutes are for."
           : "The Chrome Web Store opened in a new tab. The extension needs Kalbi for Windows too, so download that next.";
         $("#step-app .button span").textContent = got.app ? "Download again" : "Download for Windows";
@@ -752,7 +738,7 @@ table + .fine { margin-block: var(--s2) var(--s4); max-width: 40em; }
           });
           group.replaceChildren(button, note);
         });
-        $("[data-note]").textContent = "Kalbi runs on Windows and covers your desktop apps and Chrome tabs, so set it up on your PC. Free beta, no account, no card. Desktop checks are free for 14 days.";
+        $("[data-note]").textContent = "Kalbi runs on Windows, so set it up on your PC. No account, no card.";
       }
     })();
   </script>
