@@ -7,6 +7,12 @@ Thumbs.db
 # Deploy tools
 .vercel/
 
-# Left over from the old React build
+# Build output
 node_modules/
 dist/
+dist-ssr/
+
+# Local settings
+.env
+.env.*
+!.env.example
