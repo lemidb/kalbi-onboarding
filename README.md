@@ -36,14 +36,15 @@ npm run preview  # serve the production build locally
 Vercel auto-detects Vite. Framework preset **Vite**, build command `npm run build`,
 output directory `dist`. Connect the GitHub repo and every push to `main` deploys.
 
-## GitHub Pages (the original page)
+## GitHub Pages
 
-The original static page lives in `docs/` and is served at `https://lemidb.github.io/kalbi-onboarding/`.
+A single-file version of the landing page lives in `docs/index.html` and is served at `https://lemidb.github.io/kalbi-onboarding/`.
 In **Settings → Pages**, the source must be **Deploy from a branch**, `main`, folder **/docs**. The root
 folder won't work, because the root `index.html` belongs to the React app.
 
-It has no build step and Vite ignores it. For a new release, update `GITHUB_RELEASE_EXE_URL`, the
-Windows card's link and the footer version in `docs/index.html` by hand.
+It has no build step and Vite ignores it. Its styles are copied from
+`src/styles.css`, so copy over design changes by hand. For a new release, replace the old tag in the
+three download links and update the version in the footer.
 
 ## Update the external links
 
