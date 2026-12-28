@@ -43,7 +43,8 @@ In **Settings → Pages**, the source must be **Deploy from a branch**, `main`, 
 folder won't work, because the root `index.html` belongs to the React app.
 
 It has no build step and Vite ignores it. Its styles are copied from
-`src/styles.css`, so copy over design changes by hand. For a new release, replace the old tag in the
+`src/styles.css`, and its script mirrors `DriftHeadline.jsx` and `DriftDemo.jsx`, so copy over changes
+to those by hand. For a new release, replace the old tag in the
 three download links and update the version in the footer.
 
 ## Update the external links
