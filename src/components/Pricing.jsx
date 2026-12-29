@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics";
+import { canSignIn } from "../account.js";
 import { checkoutUrl, CURRENCIES, FREE_FEATURES, isCheckoutOpen, PRO_FEATURES, TRIAL_DAYS } from "../plans.js";
 import { useCurrency } from "../useCurrency.js";
 import GetButtons from "./GetButtons.jsx";
@@ -60,6 +61,7 @@ export default function Pricing() {
                 {isCheckoutOpen(currency)
                   ? `New here? Every new install starts with ${TRIAL_DAYS} days of Pro free.`
                   : `Paid plans aren't open yet. Until they are, every new install gets ${TRIAL_DAYS} days of Pro free.`}
+                {canSignIn && <> Already have an account? <a href="/sign-in">Sign in</a></>}
               </p>
             </section>
           </div>

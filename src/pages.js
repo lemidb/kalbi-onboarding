@@ -1,3 +1,4 @@
+import Account from "./components/Account.jsx";
 import Checkout from "./components/Checkout.jsx";
 import DesktopSignIn from "./components/DesktopSignIn.jsx";
 import Home from "./components/Home.jsx";
@@ -21,6 +22,18 @@ export const PAGES = {
     Page: Checkout,
     title: "Kalbi Pro checkout",
     description: "Get Kalbi Pro, or try it free for 14 days with no card.",
+    noindex: true,
+  },
+  "/sign-in": {
+    Page: Account,
+    title: "Sign in to Kalbi",
+    description: "Sign in to your Kalbi account.",
+    noindex: true,
+  },
+  "/sign-up": {
+    Page: Account,
+    title: "Create your Kalbi account",
+    description: "Create a Kalbi account to get Kalbi Pro.",
     noindex: true,
   },
   // The desktop app opens this page to sign people in, then takes over through a kalbi:// link.

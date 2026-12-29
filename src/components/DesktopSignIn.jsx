@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AccountError, callFunction, canSignIn } from "../account.js";
 import { appLink, readRequest } from "../desktopRequest.js";
 import { useAccount } from "../useAccount.js";
+import DemoNote from "./DemoNote.jsx";
 import GetButtons from "./GetButtons.jsx";
 import SignIn from "./SignIn.jsx";
 
@@ -13,6 +14,7 @@ export default function DesktopSignIn() {
   const [request, setRequest] = useState(undefined); // undefined until the address is read
   const [busy, setBusy] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [mode, setMode] = useState("in");
   const [problem, setProblem] = useState("");
 
   useEffect(() => setRequest(readRequest()), []);
@@ -52,7 +54,8 @@ export default function DesktopSignIn() {
       </>
     );
   } else if (!email) {
-    body = <SignIn path={PATH} onSignedIn={setEmail} />;
+    if (mode === "up") title = "Create your account.";
+    body = <SignIn path={PATH} mode={mode} onMode={setMode} onSignedIn={setEmail} />;
   } else {
     title = opened ? "Back to Kalbi." : "One last step.";
     body = (
@@ -72,6 +75,7 @@ export default function DesktopSignIn() {
   return (
     <section className="pricing on-ember">
       <div className="wrap checkout">
+        <DemoNote text="Demo. The app can't finish signing in yet." accounts />
         <h1>{title}</h1>
         {body}
       </div>

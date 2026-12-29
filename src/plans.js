@@ -1,3 +1,5 @@
+import { DEMO } from "./config.js";
+
 // Prices, features and payment providers. Edit this file to change the pricing page.
 export const TRIAL_DAYS = 14;
 
@@ -31,6 +33,6 @@ export const PRO_FEATURES = [
 export const PROVIDERS = { USD: "stripe", ETB: "chapa" };
 
 const OPEN = (import.meta.env.VITE_CHECKOUT_OPEN ?? "").split(",").map((code) => code.trim().toUpperCase());
-export const isCheckoutOpen = (currency) => OPEN.includes(currency);
+export const isCheckoutOpen = (currency) => DEMO || OPEN.includes(currency);
 
 export const checkoutUrl = (currency) => `/checkout?plan=pro&currency=${currency}`;

@@ -1,8 +1,10 @@
 import { useState, useSyncExternalStore } from "react";
 import { AccountError, callFunction, canSignIn } from "../account.js";
+import { DEMO } from "../config.js";
 import { CURRENCIES, isCheckoutOpen, PROVIDERS, TRIAL_DAYS } from "../plans.js";
 import { useAccount } from "../useAccount.js";
 import { useCurrency } from "../useCurrency.js";
+import DemoCheckout from "./DemoCheckout.jsx";
 import GetButtons from "./GetButtons.jsx";
 import SignIn from "./SignIn.jsx";
 
@@ -21,6 +23,7 @@ const RETURNS = {
 
 function Pay({ currency }) {
   const { email, setEmail, leave } = useAccount();
+  const [mode, setMode] = useState("in");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -40,7 +43,7 @@ function Pay({ currency }) {
   };
 
   if (email === null) return <p role="status">Checking your account</p>;
-  if (!email) return <SignIn path={`/checkout?plan=pro&currency=${currency}`} onSignedIn={setEmail} />;
+  if (!email) return <SignIn path={`/checkout?plan=pro&currency=${currency}`} mode={mode} onMode={setMode} onSignedIn={setEmail} />;
   return (
     <>
       <p className="lead">Pro will be added to <strong>{email}</strong>. Use the same email in the app.</p>
@@ -71,6 +74,8 @@ export default function Checkout() {
       </section>
     );
   }
+
+  if (DEMO) return <DemoCheckout key={currency} currency={currency} />;
 
   const open = canSignIn && isCheckoutOpen(currency);
   return (
