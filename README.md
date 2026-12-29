@@ -22,7 +22,7 @@ publishes every push to its production branch.
 | Prices, plan features | `src/plans.js` |
 | App version shown in the footer, store link | `src/config.js` |
 | Where `/download` goes | `vercel.json` |
-| Signing in | `src/account.js`, `src/desktopRequest.js` |
+| Signing in | `src/supabase.js`, `src/desktopRequest.js` |
 | Page addresses, titles, descriptions | `src/pages.js` |
 | Colours, type, spacing | the top of `src/styles.css` |
 
@@ -39,12 +39,27 @@ not in local development.
 
 - Visitors see ETB if they picked it before, or if their timezone, language or IP country is Ethiopia.
   Everyone else sees USD. `api/country.js` supplies the IP country and only works on Vercel.
-- **Upgrade to Pro** opens `/checkout`. It says Pro isn't on sale yet until `VITE_CHECKOUT_OPEN` lists a
+- **Upgrade to Pro** opens `/checkout`. Outside the demo, it says Pro isn't on sale yet until `VITE_CHECKOUT_OPEN` lists a
   currency, such as `ETB` (paid with Chapa) or `ETB,USD` (USD is paid with Stripe).
+
+## The demo
+
+Until Supabase is connected, sign-in and payment run as a demo. Nothing is sent or charged, only the demo
+cards and phone numbers are accepted, and one line at the top of each page says so. Open that line to see
+what to type.
+
+- `src/demo/data.js` lists the accounts, cards and phone numbers, and what each one does.
+- `src/demo/backend.js` stands in for Supabase, Stripe and Chapa.
+- Setting the two `VITE_SUPABASE_` values turns the demo off. `VITE_DEMO=off` hides it without them.
+- The real checkout sends people to Stripe's and Chapa's own payment pages, so the demo's payment forms
+  only stand in for those.
+
+Logos in `public/assets/pay` belong to their owners. They come from Stripe's brand kit, Chapa's website and
+docs, and the `payment-icons` package (Visa, Mastercard, Amex).
 
 ## Sign-in and payments
 
-Both stay off until these are set in Vercel. Redeploy after changing one, because they're read when the
+The real ones stay off until these are set in Vercel. Redeploy after changing one, because they're read when the
 site is built. `.env.example` lists them.
 
 | Variable | What it does |

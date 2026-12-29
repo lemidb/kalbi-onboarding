@@ -24,5 +24,5 @@ if (root.firstElementChild) {
 // Counts visits without cookies. Vercel serves the script, so it only works there.
 // Sign-in and payment addresses can carry one-time values, so only their path is counted.
 const withoutQuery = (event) => ({ ...event, url: event.url.split(/[?#]/)[0] });
-const isPrivate = path === "/checkout" || path.startsWith("/auth/");
+const isPrivate = /^\/(checkout|sign-|auth\/)/.test(path);
 if (import.meta.env.PROD) inject(isPrivate ? { beforeSend: withoutQuery } : {});

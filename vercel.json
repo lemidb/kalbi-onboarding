@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/(auth/.*|checkout)",
+      "source": "/(auth/.*|checkout|sign-in|sign-up)",
       "headers": [
         {
           "key": "Referrer-Policy",

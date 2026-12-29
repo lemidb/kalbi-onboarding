@@ -25,7 +25,7 @@ export default function App({ path }) {
       <a className="skip-link" href="#top">Skip to content</a>
       <Header path={path} />
       <main id="top" tabIndex={-1}>
-        <Page />
+        <Page path={path} />
       </main>
       <Thanks ref={thanks} got={got} />
       <Footer />
